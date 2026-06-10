@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ziarah Asyura</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#2a1e12; --ink-soft:#5b4a36;
+    --gold:#b08326; --gold-deep:#8a6517; --gold-light:#d8b35a;
+    --paper:#f6ecd6; --paper-deep:#efe1c4;
+    --rule:#cdab63; --accent:#7a2b22; --green:#2f5d4a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:#f6ecd6;color:var(--ink);font-family:'Cormorant Garamond',serif;line-height:1.7;-webkit-font-smoothing:antialiased;padding:0 0 5rem;}
+  body::before{content:none;}
+  .wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:0 1.1rem;counter-reset:v;}
+
+  .cover{text-align:center;padding:4.5rem 1rem 3rem;position:relative;}
+  .bismillah{font-family:'Amiri',serif;direction:rtl;font-size:clamp(1.9rem,7vw,2.9rem);color:var(--gold-deep);margin-bottom:2.4rem;text-shadow:0 1px 0 #fff6e0;}
+  .crest{width:74px;height:74px;margin:0 auto 1.6rem;border:2px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;position:relative;background:#fbf2dc;box-shadow:0 0 0 5px #f6ecd6,0 0 0 6px var(--gold-light),0 8px 24px rgba(120,80,20,.18);}
+  .crest::before{content:"";position:absolute;inset:7px;border:1px solid var(--gold-light);border-radius:50%;}
+  .crest span{font-family:'Amiri',serif;font-size:1.7rem;color:var(--gold-deep);}
+  .kicker{font-family:'Cormorant Garamond',serif;letter-spacing:.5em;text-transform:uppercase;font-size:.72rem;color:var(--gold-deep);margin-bottom:.6rem;padding-left:.5em;}
+  .title{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:clamp(2.8rem,11vw,4.4rem);line-height:1.02;color:var(--accent);margin-bottom:.5rem;}
+  .title .ar{display:block;font-family:'Amiri',serif;direction:rtl;font-size:clamp(2rem,9vw,3rem);color:var(--ink);font-weight:700;margin-bottom:.4rem;}
+  .sub{font-style:italic;font-size:1.1rem;color:var(--ink-soft);max-width:36rem;margin:1.1rem auto 0;}
+  .divider{display:flex;align-items:center;justify-content:center;gap:.8rem;margin:2.6rem auto 0;color:var(--gold);}
+  .divider::before,.divider::after{content:"";height:1px;width:min(34%,150px);background:linear-gradient(90deg,transparent,var(--rule),transparent);}
+  .divider span{font-size:1.1rem;}
+
+  .note{background:#fbf4e2;border:1px solid var(--rule);border-radius:4px;padding:1.5rem 1.6rem;margin:2.4rem 0 1rem;font-size:1.04rem;color:var(--ink-soft);position:relative;box-shadow:0 6px 20px rgba(120,80,20,.08);}
+  .note b{color:var(--accent);font-weight:600;}
+  .note .lbl{display:inline-block;letter-spacing:.25em;text-transform:uppercase;font-size:.68rem;color:var(--gold-deep);margin-bottom:.5rem;}
+
+  .verse{margin:2.1rem 0;padding:1.6rem 1.5rem 1.7rem;background:#fbf4e2;border-radius:6px;border:1px solid #e4cf9e;box-shadow:0 4px 18px rgba(120,80,20,.07),inset 0 1px 0 #fffaf0;position:relative;counter-increment:v;}
+  .verse::before{content:counter(v);position:absolute;top:-12px;left:50%;transform:translateX(-50%);font-family:'Cormorant Garamond',serif;font-size:.7rem;letter-spacing:.1em;color:var(--gold-deep);background:var(--paper);border:1px solid var(--rule);border-radius:999px;width:26px;height:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px rgba(120,80,20,.12);}
+  .ar{font-family:'Amiri',serif;direction:rtl;text-align:right;font-size:clamp(1.45rem,5.6vw,1.85rem);line-height:2.35;color:var(--ink);margin-bottom:1.1rem;}
+  .tl{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:500;color:var(--gold-deep);font-size:1.04rem;line-height:1.65;padding:.9rem 0 .95rem;border-top:1px dashed #dcc189;border-bottom:1px dashed #dcc189;margin-bottom:.95rem;}
+  .id{font-size:1.1rem;color:var(--ink-soft);line-height:1.72;}
+  .id .drop{float:left;font-family:'Cormorant Garamond',serif;font-weight:600;font-size:2.7rem;line-height:.8;color:var(--accent);margin:.18rem .55rem 0 0;}
+
+  .movement{text-align:center;margin:3.4rem 0 .4rem;}
+  .movement .frame{display:inline-flex;align-items:center;gap:.7rem;color:var(--green);font-family:'Cormorant Garamond',serif;letter-spacing:.22em;text-transform:uppercase;font-size:.74rem;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.45rem 1.2rem;}
+  .movement .frame::before,.movement .frame::after{content:"❖";color:var(--gold);font-size:.7rem;}
+
+  footer{text-align:center;margin-top:3.5rem;padding-top:2rem;border-top:1px solid var(--rule);color:var(--ink-soft);font-style:italic;font-size:.98rem;}
+  footer .amin{font-family:'Amiri',serif;direction:rtl;font-size:1.5rem;color:var(--gold-deep);font-style:normal;display:block;margin-bottom:.6rem;}
+  .src{font-size:.8rem;color:#9c8458;margin-top:.5rem;font-style:normal;letter-spacing:.04em;}
+
+  .verse,.movement,.note{opacity:1!important;transform:none!important;animation:none!important;}
+
+  @media (max-width:480px){
+    .verse{padding:1.3rem 1.1rem 1.4rem;}
+    .id .drop{font-size:2.3rem;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- COVER -->
+  <header class="cover">
+    <div class="crest"><span>۩</span></div>
+    <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+    <div class="kicker">Amalan Hari Asyura · 10 Muharram</div>
+    <h1 class="title">
+      <span class="ar">زِيَارَةُ عَاشُوْرَاء</span>
+      Ziarah Asyura
+    </h1>
+    <p class="sub">Ziarah agung kepada Imam Husain a.s. di Karbala — diajarkan Imam Muhammad al-Baqir a.s. kepada Alqamah bin Muhammad al-Hadhrami, dibaca pada hari Asyura dan setiap hari.</p>
+    <div class="divider"><span>❁</span></div>
+  </header>
+
+  <div class="note">
+    <span class="lbl">Pengantar</span>
+    Ziarah ini diawali dengan salam kepada Imam Husain a.s. dan persaksian atas keluhuran kedudukannya, dilanjutkan dengan ratapan atas musibah Karbala, pernyataan <i>tabarrî</i> (berlepas diri) dari para penzalim dan <i>tawallî</i> (loyalitas) kepada Ahlul Bait, lalu munajat memohon syafaat dan kebersamaan dengan Imam al-Mahdi a.s. Teks disajikan dalam tiga lapis: <b>Arab</b>, <b>transliterasi latin</b>, dan <b>terjemahan Indonesia</b>.
+  </div>
+
+  <!-- ===================== BAGIAN I: SALAM PEMBUKA ===================== -->
+  <div class="movement"><span class="frame">Bagian I · Salam Pembuka</span></div>
+
+  <section class="verse">
+    <p class="ar">اَلسَّلَامُ عَلَيْكَ يَا أَبَا عَبْدِ اللهِ، اَلسَّلَامُ عَلَيْكَ يَا بْنَ رَسُوْلِ اللهِ، اَلسَّلَامُ عَلَيْكَ يَا بْنَ أَمِيْرِ الْمُؤْمِنِيْنَ وَابْنَ سَيِّدِ الْوَصِيِّيْنَ، اَلسَّلَامُ عَلَيْكَ يَا بْنَ فَاطِمَةَ سَيِّدَةِ نِسَاءِ الْعَالَمِيْنَ.</p>
+    <p class="tl">As-salâmu 'alayka yâ abâ 'abdillâh, as-salâmu 'alayka yâ bna rosûlillâh, as-salâmu 'alayka yâ bna amîril mu'minîna wabna sayyidil washiyyîn, as-salâmu 'alayka yâ bna Fâthimata sayyidati nisâ-il 'âlamîn.</p>
+    <p class="id"><span class="drop">S</span>alam atasmu, wahai Abu Abdillah. Salam atasmu, wahai putra Rasulullah. Salam atasmu, wahai putra Amirul Mukminin dan putra penghulu para washi. Salam atasmu, wahai putra Fatimah, penghulu wanita seluruh alam.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَلسَّلَامُ عَلَيْكَ يَا ثَارَ اللهِ وَابْنَ ثَارِهِ، وَالْوِتْرَ الْمَوْتُوْرَ، اَلسَّلَامُ عَلَيْكَ وَعَلَى الْأَرْوَاحِ الَّتِيْ حَلَّتْ بِفِنَائِكَ، وَأَنَاخَتْ بِرَحْلِكَ، عَلَيْكُمْ مِنِّيْ جَمِيْعًا سَلَامُ اللهِ أَبَدًا مَا بَقِيْتُ وَبَقِيَ اللَّيْلُ وَالنَّهَارُ.</p>
+    <p class="tl">As-salâmu 'alayka yâ tsârollâhi wabna tsârih, wal witrol mawtûr, as-salâmu 'alayka wa 'alal arwâhillatî hallat bifinâ-ik, wa anâkhot birohlik, 'alaykum minnî jamî'an salâmullâhi abadan mâ baqîtu wa baqiyal-laylu wan-nahâr.</p>
+    <p class="id"><span class="drop">S</span>alam atasmu, wahai (penuntut) darah Allah dan putra (penuntut) darah-Nya, wahai yang darahnya belum terbalas. Salam atasmu dan atas arwah-arwah yang berkumpul di halamanmu dan menambatkan tunggangan mereka di perkemahanmu. Kepada kalian semua, dariku, salam Allah selama-lamanya — selama aku masih ada, dan selama malam dan siang masih berganti.</p>
+  </section>
+
+  <!-- ===================== BAGIAN II: RATAPAN ATAS MUSIBAH ===================== -->
+  <div class="movement"><span class="frame">Bagian II · Ratapan atas Musibah</span></div>
+
+  <section class="verse">
+    <p class="ar">يَا أَبَا عَبْدِ اللهِ، لَقَدْ عَظُمَتِ الرَّزِيَّةُ، وَجَلَّتْ وَعَظُمَتِ الْمُصِيْبَةُ بِكَ عَلَيْنَا وَعَلَى جَمِيْعِ أَهْلِ الْإِسْلَامِ، وَجَلَّتْ وَعَظُمَتْ مُصِيْبَتُكَ فِي السَّمَاوَاتِ عَلَى جَمِيْعِ أَهْلِ السَّمَاوَاتِ.</p>
+    <p class="tl">Yâ abâ 'abdillâh, laqod 'azhumatir-roziyyah, wa jallat wa 'azhumatil mushîbatu bika 'alaynâ wa 'alâ jamî'i ahlil islâm, wa jallat wa 'azhumat mushîbatuka fis-samâwâti 'alâ jamî'i ahlis-samâwât.</p>
+    <p class="id"><span class="drop">W</span>ahai Abu Abdillah, sungguh agung musibah ini, dan sungguh besar lagi dahsyat malapetaka yang menimpamu — atas kami dan atas seluruh umat Islam. Sungguh dahsyat lagi besar musibahmu di langit-langit, atas seluruh penghuni langit.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">فَلَعَنَ اللهُ أُمَّةً أَسَّسَتْ أَسَاسَ الظُّلْمِ وَالْجَوْرِ عَلَيْكُمْ أَهْلَ الْبَيْتِ، وَلَعَنَ اللهُ أُمَّةً دَفَعَتْكُمْ عَنْ مَقَامِكُمْ، وَأَزَالَتْكُمْ عَنْ مَرَاتِبِكُمُ الَّتِيْ رَتَّبَكُمُ اللهُ فِيْهَا، وَلَعَنَ اللهُ أُمَّةً قَتَلَتْكُمْ، وَلَعَنَ اللهُ الْمُمَهِّدِيْنَ لَهُمْ بِالتَّمْكِيْنِ مِنْ قِتَالِكُمْ.</p>
+    <p class="tl">Fa la'anallâhu ummatan assasat asâsazh-zhulmi wal jawri 'alaykum ahlal bayt, wa la'anallâhu ummatan dafa'atkum 'an maqômikum, wa azâlatkum 'an marôtibikumullatî rottabakumullâhu fîhâ, wa la'anallâhu ummatan qotalatkum, wa la'anallâhul mumahhidîna lahum bit-tamkîni min qitâlikum.</p>
+    <p class="id"><span class="drop">M</span>aka semoga Allah melaknat umat yang meletakkan dasar kezaliman dan kelaliman atas kalian, wahai Ahlul Bait. Semoga Allah melaknat umat yang menyingkirkan kalian dari kedudukan kalian, dan menggeser kalian dari maqam-maqam yang telah Allah tetapkan bagi kalian. Semoga Allah melaknat umat yang membunuh kalian. Dan semoga Allah melaknat orang-orang yang memuluskan jalan bagi mereka untuk memerangi kalian.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">بَرِئْتُ إِلَى اللهِ وَإِلَيْكُمْ مِنْهُمْ، وَمِنْ أَشْيَاعِهِمْ وَأَتْبَاعِهِمْ وَأَوْلِيَائِهِمْ. يَا أَبَا عَبْدِ اللهِ، إِنِّيْ سِلْمٌ لِمَنْ سَالَمَكُمْ، وَحَرْبٌ لِمَنْ حَارَبَكُمْ، وَوَلِيٌّ لِمَنْ وَالَاكُمْ، وَعَدُوٌّ لِمَنْ عَادَاكُمْ إِلَى يَوْمِ الْقِيَامَةِ.</p>
+    <p class="tl">Bari'tu ilallâhi wa ilaykum minhum, wa min asy-yâ'ihim wa atbâ'ihim wa awliyâ-ihim. Yâ abâ 'abdillâh, innî silmun liman sâlamakum, wa harbun liman hârobakum, wa waliyyun liman wâlâkum, wa 'aduwwun liman 'âdâkum ilâ yawmil qiyâmah.</p>
+    <p class="id"><span class="drop">A</span>ku berlepas diri kepada Allah dan kepada kalian dari mereka, dari para pengikut mereka, para penyokong mereka, dan para sahabat mereka. Wahai Abu Abdillah, sesungguhnya aku berdamai dengan siapa yang berdamai dengan kalian, dan berperang dengan siapa yang memerangi kalian. Aku adalah wali bagi siapa yang menjadikan kalian wali, dan musuh bagi siapa yang memusuhi kalian — sampai Hari Kiamat.</p>
+  </section>
+
+  <!-- ===================== BAGIAN III: LAKNAT KEPADA PARA PEMBUNUH ===================== -->
+  <div class="movement"><span class="frame">Bagian III · Berlepas Diri dari Para Penzalim</span></div>
+
+  <section class="verse">
+    <p class="ar">وَلَعَنَ اللهُ آلَ زِيَادٍ وَآلَ مَرْوَانَ، وَلَعَنَ اللهُ بَنِيْ أُمَيَّةَ قَاطِبَةً، وَلَعَنَ اللهُ ابْنَ مَرْجَانَةَ، وَلَعَنَ اللهُ عُمَرَ بْنَ سَعْدٍ، وَلَعَنَ اللهُ شِمْرًا، وَلَعَنَ اللهُ أُمَّةً أَسْرَجَتْ وَأَلْجَمَتْ وَتَهَيَّأَتْ وَتَنَقَّبَتْ لِقِتَالِكَ.</p>
+    <p class="tl">Wa la'anallâhu âla ziyâdin wa âla marwân, wa la'anallâhu banî umayyata qôthibah, wa la'anallâhu bna marjânah, wa la'anallâhu 'umaro bna sa'd, wa la'anallâhu syimrô, wa la'anallâhu ummatan asrojat wa aljamat wa tahayya-at wa tanaqqobat liqitâlik.</p>
+    <p class="id"><span class="drop">S</span>emoga Allah melaknat keluarga Ziyad dan keluarga Marwan. Semoga Allah melaknat Bani Umayyah seluruhnya. Semoga Allah melaknat putra Marjanah, Umar bin Sa'ad, dan Syimr. Semoga Allah melaknat umat yang memasang pelana, mengekangkan tali kuda, mempersiapkan diri, dan memakai cadar untuk memerangimu.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">بِأَبِيْ أَنْتَ وَأُمِّيْ، لَقَدْ عَظُمَ مُصَابِيْ بِكَ، فَأَسْأَلُ اللهَ الَّذِيْ أَكْرَمَ مَقَامَكَ، وَأَكْرَمَنِيْ بِكَ، أَنْ يَرْزُقَنِيْ طَلَبَ ثَارِكَ مَعَ إِمَامٍ مَنْصُوْرٍ مِنْ أَهْلِ بَيْتِ مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَآلِهِ.</p>
+    <p class="tl">Bi-abî anta wa ummî, laqod 'azhuma mushôbî bik, fa-as-alullâhalladzî akroma maqômak, wa akromanî bik, an yarzuqonî tholaba tsârika ma'a imâmin manshûrin min ahli bayti Muhammadin shollallâhu 'alayhi wa âlih.</p>
+    <p class="id"><span class="drop">D</span>emi ayah dan ibuku. Sungguh besar musibahku karenamu. Maka aku memohon kepada Allah — yang telah memuliakan kedudukanmu dan memuliakanku dengan(mu) — agar Dia menganugerahiku kesempatan menuntut balas darahmu bersama Imam yang ditolong (Allah) dari Ahlul Bait Muhammad saww.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ اجْعَلْنِيْ عِنْدَكَ وَجِيْهًا بِالْحُسَيْنِ عَلَيْهِ السَّلَامُ فِي الدُّنْيَا وَالْآخِرَةِ مِنَ الْمُقَرَّبِيْنَ.</p>
+    <p class="tl">Allâhumma j'alnî 'indaka wajîhan bil Husayni 'alayhis-salâmu fid-dunyâ wal âkhiroti minal muqorrobîn.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, jadikanlah aku terkemuka di sisi-Mu dengan (perantaraan) al-Husain a.s. — di dunia dan akhirat, termasuk orang-orang yang didekatkan (kepada-Mu).</p>
+  </section>
+
+  <!-- ===================== BAGIAN IV: TAQARRUB DAN BARA'AH ===================== -->
+  <div class="movement"><span class="frame">Bagian IV · Mendekat &amp; Berlepas Diri</span></div>
+
+  <section class="verse">
+    <p class="ar">يَا أَبَا عَبْدِ اللهِ، إِنِّيْ أَتَقَرَّبُ إِلَى اللهِ تَعَالَى، وَإِلَى رَسُوْلِهِ، وَإِلَى أَمِيْرِ الْمُؤْمِنِيْنَ، وَإِلَى فَاطِمَةَ، وَإِلَى الْحَسَنِ، وَإِلَيْكَ بِمُوَالَاتِكَ، وَمُوَالَاةِ أَوْلِيَائِكَ، وَبِالْبَرَاءَةِ مِمَّنْ قَاتَلَكَ وَنَصَبَ لَكَ الْحَرْبَ.</p>
+    <p class="tl">Yâ abâ 'abdillâh, innî ataqorrobu ilallâhi ta'âlâ, wa ilâ rosûlih, wa ilâ amîril mu'minîn, wa ilâ Fâthimah, wa ilal Hasan, wa ilayka bimuwâlâtik, wa muwâlâti awliyâ-ik, wa bil barô-ati mimman qôtalaka wa nashoba lakal harb.</p>
+    <p class="id"><span class="drop">W</span>ahai Abu Abdillah, sesungguhnya aku mendekatkan diri kepada Allah Ta'ala, kepada Rasul-Nya, kepada Amirul Mukminin, kepada Fatimah, kepada al-Hasan, dan kepadamu — dengan loyalitas kepadamu dan kepada para wali-mu, serta dengan berlepas diri dari orang yang memerangimu dan mengobarkan perang atasmu.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">وَبِالْبَرَاءَةِ مِمَّنْ أَسَّسَ أَسَاسَ الظُّلْمِ وَالْجَوْرِ عَلَيْكُمْ، وَعَلَى أَشْيَاعِكُمْ، وَأَبْرَأُ إِلَى اللهِ وَإِلَى رَسُوْلِهِ مِمَّنْ أَسَّسَ أَسَاسَ ذٰلِكَ، وَبَنَى عَلَيْهِ بُنْيَانَهُ، وَجَرَى فِيْ ظُلْمِهِ وَجَوْرِهِ عَلَيْكُمْ وَعَلَى أَشْيَاعِكُمْ، بَرِئْتُ إِلَى اللهِ وَإِلَيْكُمْ مِنْهُمْ.</p>
+    <p class="tl">Wa bil barô-ati mimman assasa asâsazh-zhulmi wal jawri 'alaykum wa 'alâ asy-yâ'ikum, wa abro-u ilallâhi wa ilâ rosûlihî mimman assasa asâsa dzâlik, wa banâ 'alayhi bunyânah, wa jarô fî zhulmihî wa jawrihî 'alaykum wa 'alâ asy-yâ'ikum, bari'tu ilallâhi wa ilaykum minhum.</p>
+    <p class="id"><span class="drop">D</span>an dengan berlepas diri dari orang yang meletakkan dasar kezaliman dan kelaliman atas kalian dan atas para pengikut kalian. Aku berlepas diri kepada Allah dan Rasul-Nya dari orang yang meletakkan dasar itu, membangun bangunannya di atasnya, dan menjalankan kezaliman serta kelaliman atas kalian dan atas para pengikut kalian. Aku berlepas diri kepada Allah dan kepada kalian dari mereka.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">وَأَتَقَرَّبُ إِلَى اللهِ وَإِلَى رَسُوْلِهِ، ثُمَّ إِلَيْكُمْ بِمُوَالَاتِكُمْ وَمُوَالَاةِ وَلِيِّكُمْ، وَبِالْبَرَاءَةِ مِنْ أَعْدَائِكُمْ، وَالنَّاصِبِيْنَ لَكُمُ الْحَرْبَ، وَبِالْبَرَاءَةِ مِنْ أَشْيَاعِهِمْ وَأَتْبَاعِهِمْ.</p>
+    <p class="tl">Wa ataqorrobu ilallâhi wa ilâ rosûlih, tsumma ilaykum bimuwâlâtikum wa muwâlâti waliyyikum, wa bil barô-ati min a'dâ-ikum, wan-nâshibîna lakumul harb, wa bil barô-ati min asy-yâ'ihim wa atbâ'ihim.</p>
+    <p class="id"><span class="drop">A</span>ku mendekatkan diri kepada Allah dan Rasul-Nya, kemudian kepada kalian, dengan loyalitas kepada kalian dan kepada wali kalian, serta dengan berlepas diri dari musuh-musuh kalian, dari mereka yang mengobarkan perang atas kalian, dan dari para pengikut serta penyokong mereka.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">يَا أَبَا عَبْدِ اللهِ، إِنِّيْ سِلْمٌ لِمَنْ سَالَمَكُمْ، وَحَرْبٌ لِمَنْ حَارَبَكُمْ، وَوَلِيٌّ لِمَنْ وَالَاكُمْ، وَعَدُوٌّ لِمَنْ عَادَاكُمْ، فَأَسْأَلُ اللهَ الَّذِيْ أَكْرَمَنِيْ بِمَعْرِفَتِكُمْ، وَمَعْرِفَةِ أَوْلِيَائِكُمْ، وَرَزَقَنِيَ الْبَرَاءَةَ مِنْ أَعْدَائِكُمْ.</p>
+    <p class="tl">Yâ abâ 'abdillâh, innî silmun liman sâlamakum, wa harbun liman hârobakum, wa waliyyun liman wâlâkum, wa 'aduwwun liman 'âdâkum, fa-as-alullâhalladzî akromanî bima'rifatikum wa ma'rifati awliyâ-ikum, wa rozaqoniyal barô-ata min a'dâ-ikum.</p>
+    <p class="id"><span class="drop">W</span>ahai Abu Abdillah, sesungguhnya aku berdamai dengan siapa yang berdamai dengan kalian, dan berperang dengan siapa yang memerangi kalian. Aku adalah wali bagi siapa yang berloyal kepada kalian, dan musuh bagi siapa yang memusuhi kalian. Maka aku memohon kepada Allah yang telah memuliakanku dengan mengenal kalian dan mengenal para wali kalian, serta menganugerahkanku berlepas diri dari musuh-musuh kalian,</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">أَنْ يَجْعَلَنِيْ مَعَكُمْ فِي الدُّنْيَا وَالْآخِرَةِ، وَأَنْ يُثَبِّتَ لِيْ عِنْدَكُمْ قَدَمَ صِدْقٍ فِي الدُّنْيَا وَالْآخِرَةِ، وَأَسْأَلُهُ أَنْ يُبَلِّغَنِيَ الْمَقَامَ الْمَحْمُوْدَ لَكُمْ عِنْدَ اللهِ، وَأَنْ يَرْزُقَنِيْ طَلَبَ ثَارِيْ مَعَ إِمَامٍ مَهْدِيٍّ ظَاهِرٍ نَاطِقٍ بِالْحَقِّ مِنْكُمْ.</p>
+    <p class="tl">An yaj'alanî ma'akum fid-dunyâ wal âkhiroh, wa an yutsabbita lî 'indakum qodama shidqin fid-dunyâ wal âkhiroh, wa as-aluhu an yuballighoniyal maqômal mahmûda lakum 'indallâh, wa an yarzuqonî tholaba tsârî ma'a imâmin mahdiyyin zhôhirin nâthiqin bil haqqi minkum.</p>
+    <p class="id"><span class="drop">A</span>gar Dia menjadikanku bersama kalian di dunia dan akhirat, dan meneguhkan kedudukan yang benar di sisi kalian di dunia dan akhirat. Aku memohon kepada-Nya agar menyampaikanku kepada maqam terpuji yang dimiliki kalian di sisi Allah, dan menganugerahiku kesempatan menuntut balas (atas musibahku) bersama Imam yang mendapat petunjuk, yang akan muncul, yang berbicara dengan kebenaran — dari (keturunan) kalian.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">وَأَسْأَلُ اللهَ بِحَقِّكُمْ، وَبِالشَّأْنِ الَّذِيْ لَكُمْ عِنْدَهُ، أَنْ يُعْطِيَنِيْ بِمُصَابِيْ بِكُمْ أَفْضَلَ مَا يُعْطِيْ مُصَابًا بِمُصِيْبَتِهِ، يَا لَهَا مِنْ مُصِيْبَةٍ مَا أَعْظَمَهَا، وَأَعْظَمَ رَزِيَّتَهَا فِي الْإِسْلَامِ، وَفِيْ جَمِيْعِ أَهْلِ السَّمَاوَاتِ وَالْأَرْضِ.</p>
+    <p class="tl">Wa as-alullâha bihaqqikum, wa bisy-sya'nilladzî lakum 'indah, an yu'thiyanî bimushôbî bikum afdhola mâ yu'thî mushôban bimushîbatih, yâ lahâ min mushîbatin mâ a'zhomahâ, wa a'zhoma roziyyatahâ fil islâm, wa fî jamî'i ahlis-samâwâti wal ardh.</p>
+    <p class="id"><span class="drop">D</span>an aku memohon kepada Allah — demi hak kalian dan demi kedudukan yang kalian miliki di sisi-Nya — agar Dia memberikanku, karena dukaku atas kalian, sebaik-baik balasan yang Dia berikan kepada orang yang ditimpa musibah. Aduhai musibah, betapa agungnya, dan betapa besar dukanya bagi Islam, dan bagi seluruh penghuni langit dan bumi.</p>
+  </section>
+
+  <!-- ===================== BAGIAN V: MUNAJAT ===================== -->
+  <div class="movement"><span class="frame">Bagian V · Munajat &amp; Permohonan</span></div>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ اجْعَلْنِيْ فِيْ مَقَامِيْ هٰذَا مِمَّنْ تَنَالُهُ مِنْكَ صَلَوَاتٌ وَرَحْمَةٌ وَمَغْفِرَةٌ. اَللّٰهُمَّ اجْعَلْ مَحْيَايَ مَحْيَا مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَمَمَاتِيْ مَمَاتَ مُحَمَّدٍ وَآلِ مُحَمَّدٍ.</p>
+    <p class="tl">Allâhumma j'alnî fî maqômî hâdzâ mimman tanâluhu minka sholawâtun wa rohmatun wa maghfiroh. Allâhumma j'al mahyâya mahyâ Muhammadin wa âli Muhammad, wa mamâtî mamâta Muhammadin wa âli Muhammad.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, jadikanlah aku di tempat (peziarahan)ku ini termasuk orang yang Engkau curahkan kepadanya shalawat, rahmat, dan ampunan. Ya Allah, jadikanlah kehidupanku sebagaimana kehidupan Muhammad dan keluarga Muhammad, dan kematianku sebagaimana kematian Muhammad dan keluarga Muhammad.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ إِنَّ هٰذَا يَوْمٌ تَبَرَّكَتْ بِهِ بَنُوْ أُمَيَّةَ، وَابْنُ آكِلَةِ الْأَكْبَادِ، اَللَّعِيْنُ بْنُ اللَّعِيْنِ، عَلَى لِسَانِكَ وَلِسَانِ نَبِيِّكَ صَلَّى اللهُ عَلَيْهِ وَآلِهِ، فِيْ كُلِّ مَوْطِنٍ وَمَوْقِفٍ وَقَفَ فِيْهِ نَبِيُّكَ صَلَّى اللهُ عَلَيْهِ وَآلِهِ.</p>
+    <p class="tl">Allâhumma inna hâdzâ yawmun tabarrokat bihî banû umayyah, wabnu âkilatil akbâd, al-la'înu bnul la'în, 'alâ lisânika wa lisâni nabiyyika shollallâhu 'alayhi wa âlih, fî kulli mawthinin wa mawqifin waqofa fîhi nabiyyuka shollallâhu 'alayhi wa âlih.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, sesungguhnya hari ini adalah hari yang dirayakan oleh Bani Umayyah dan putra pemakan jantung (Yazid bin Mu'awiyah, putra Hindun) — yang terlaknat, putra yang terlaknat — atas lisan-Mu dan lisan Nabi-Mu saww, di setiap tempat dan kesempatan yang Nabi-Mu saww pernah berdiri di sana.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ الْعَنْ أَبَا سُفْيَانَ وَمُعَاوِيَةَ وَيَزِيْدَ بْنَ مُعَاوِيَةَ، وَآلَ مَرْوَانَ، عَلَيْهِمْ مِنْكَ اللَّعْنَةُ أَبَدَ الْآبِدِيْنَ، وَهٰذَا يَوْمٌ فَرِحَتْ بِهِ آلُ زِيَادٍ وَآلُ مَرْوَانَ، عَلَيْهِمُ اللَّعْنَةُ بِقَتْلِهِمُ الْحُسَيْنَ عَلَيْهِ السَّلَامُ. اَللّٰهُمَّ فَضَاعِفْ عَلَيْهِمُ اللَّعْنَ وَالْعَذَابَ الْأَلِيْمَ.</p>
+    <p class="tl">Allâhumma l'an abâ sufyân wa mu'âwiyah wa yazîda bna mu'âwiyah, wa âla marwân, 'alayhim minkal la'natu abadal âbidîn, wa hâdzâ yawmun farihat bihî âlu ziyâdin wa âlu marwân, 'alayhimul la'natu biqotlihimul husayna 'alayhis-salâm. Allâhumma fa-dhô'if 'alayhimul la'na wal 'adzâbal alîm.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, laknatlah Abu Sufyan, Mu'awiyah, dan Yazid bin Mu'awiyah, serta keluarga Marwan — atas mereka laknat dari-Mu untuk selama-lamanya. Hari ini adalah hari yang dirayakan oleh keluarga Ziyad dan keluarga Marwan — atas mereka laknat karena pembunuhan mereka terhadap al-Husain a.s. Ya Allah, lipatgandakanlah atas mereka laknat dan azab yang pedih.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ إِنِّيْ أَتَقَرَّبُ إِلَيْكَ فِيْ هٰذَا الْيَوْمِ، وَفِيْ مَوْقِفِيْ هٰذَا، وَأَيَّامِ حَيَاتِيْ، بِالْبَرَاءَةِ مِنْهُمْ، وَاللَّعْنَةِ عَلَيْهِمْ، وَبِالْمُوَالَاةِ لِنَبِيِّكَ وَآلِ نَبِيِّكَ عَلَيْهِ وَعَلَيْهِمُ السَّلَامُ.</p>
+    <p class="tl">Allâhumma innî ataqorrobu ilayka fî hâdzal yawm, wa fî mawqifî hâdzâ, wa ayyâmi hayâtî, bil barô-ati minhum, wal la'nati 'alayhim, wa bil muwâlâti linabiyyika wa âli nabiyyika 'alayhi wa 'alayhimus-salâm.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, sesungguhnya aku mendekatkan diri kepada-Mu di hari ini, di tempat peziarahanku ini, dan di sepanjang hari-hari hidupku, dengan berlepas diri dari mereka, dengan laknat atas mereka, serta dengan loyalitas kepada Nabi-Mu dan keluarga Nabi-Mu — atasnya dan atas mereka semua salam.</p>
+  </section>
+
+  <!-- ===================== BAGIAN VI: PERMOHONAN LAKNAT DAN SYAFAAT ===================== -->
+  <div class="movement"><span class="frame">Bagian VI · Permohonan Laknat &amp; Syafaat</span></div>
+
+  <div class="note">
+    <span class="lbl">Catatan Tata Cara</span>
+    Setelah itu, dianjurkan mengulang bacaan berikut <b>seratus kali</b>, atau setidaknya tiga kali bila tidak memungkinkan. Kemudian lanjutkan dengan permohonan syafaat di akhir.
+  </div>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ الْعَنْ أَوَّلَ ظَالِمٍ ظَلَمَ حَقَّ مُحَمَّدٍ وَآلِ مُحَمَّدٍ، وَآخِرَ تَابِعٍ لَهُ عَلَى ذٰلِكَ، اَللّٰهُمَّ الْعَنِ الْعِصَابَةَ الَّتِيْ جَاهَدَتِ الْحُسَيْنَ، وَشَايَعَتْ وَبَايَعَتْ وَتَابَعَتْ عَلَى قَتْلِهِ، اَللّٰهُمَّ الْعَنْهُمْ جَمِيْعًا.</p>
+    <p class="tl">Allâhumma l'an awwala zhôlimin zholama haqqo Muhammadin wa âli Muhammad, wa âkhiro tâbi'in lahû 'alâ dzâlik, allâhumma l'anil 'ishôbatallatî jâhadatil husayn, wa syâya'at wa bâya'at wa tâba'at 'alâ qotlih, allâhumma l'anhum jamî'â.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, laknatilah orang pertama yang menzalimi hak Muhammad dan keluarga Muhammad, dan orang terakhir yang mengikutinya dalam hal itu. Ya Allah, laknatilah golongan yang memerangi al-Husain, yang berkomplot, berbaiat, dan bersekongkol untuk membunuhnya. Ya Allah, laknatilah mereka semuanya.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَلسَّلَامُ عَلَيْكَ يَا أَبَا عَبْدِ اللهِ، وَعَلَى الْأَرْوَاحِ الَّتِيْ حَلَّتْ بِفِنَائِكَ، عَلَيْكَ مِنِّيْ سَلَامُ اللهِ أَبَدًا مَا بَقِيْتُ وَبَقِيَ اللَّيْلُ وَالنَّهَارُ، وَلَا جَعَلَهُ اللهُ آخِرَ الْعَهْدِ مِنِّيْ لِزِيَارَتِكُمْ. اَلسَّلَامُ عَلَى الْحُسَيْنِ، وَعَلَى عَلِيِّ بْنِ الْحُسَيْنِ، وَعَلَى أَوْلَادِ الْحُسَيْنِ، وَعَلَى أَصْحَابِ الْحُسَيْنِ.</p>
+    <p class="tl">As-salâmu 'alayka yâ abâ 'abdillâh, wa 'alal arwâhillatî hallat bifinâ-ik, 'alayka minnî salâmullâhi abadan mâ baqîtu wa baqiyal-laylu wan-nahâr, wa lâ ja'alahullâhu âkhirol 'ahdi minnî liziyârotikum. As-salâmu 'alal husayn, wa 'alâ 'aliyyibnil husayn, wa 'alâ awlâdil husayn, wa 'alâ ash-hâbil husayn.</p>
+    <p class="id"><span class="drop">S</span>alam atasmu wahai Abu Abdillah, dan atas arwah-arwah yang berkumpul di halamanmu. Kepadamu dariku salam Allah selama-lamanya — selama aku masih ada, selama malam dan siang masih berganti. Semoga Allah tidak menjadikan ini sebagai perjumpaan terakhirku dalam menziarahi kalian. Salam atas al-Husain, atas Ali bin al-Husain, atas anak-anak al-Husain, dan atas para sahabat al-Husain.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ خُصَّ أَنْتَ أَوَّلَ ظَالِمٍ بِاللَّعْنِ مِنِّيْ، وَابْدَأْ بِهِ أَوَّلًا، ثُمَّ الثَّانِيَ وَالثَّالِثَ وَالرَّابِعَ، اَللّٰهُمَّ الْعَنْ يَزِيْدَ خَامِسًا، وَالْعَنْ عُبَيْدَ اللهِ بْنَ زِيَادٍ وَابْنَ مَرْجَانَةَ، وَعُمَرَ بْنَ سَعْدٍ وَشِمْرًا، وَآلَ أَبِيْ سُفْيَانَ وَآلَ زِيَادٍ وَآلَ مَرْوَانَ إِلَى يَوْمِ الْقِيَامَةِ.</p>
+    <p class="tl">Allâhumma khushsho anta awwala zhôlimin bil la'ni minnî, wabda' bihî awwalâ, tsummats-tsâniya wats-tsâlitsa war-rôbi', allâhumma l'an yazîda khômisâ, wal'an 'ubaydallâhi bna ziyâdin wabna marjânah, wa 'umaro bna sa'din wa syimrô, wa âla abî sufyân wa âla ziyâdin wa âla marwâna ilâ yawmil qiyâmah.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, khususkanlah laknat dariku kepada penzalim pertama, dan mulailah darinya, kemudian yang kedua, yang ketiga, dan yang keempat. Ya Allah, laknatilah Yazid sebagai yang kelima. Laknatilah Ubaidullah bin Ziyad, putra Marjanah, Umar bin Sa'ad, Syimr, keluarga Abu Sufyan, keluarga Ziyad, dan keluarga Marwan — sampai Hari Kiamat.</p>
+  </section>
+
+  <section class="verse">
+    <p class="ar">اَللّٰهُمَّ لَكَ الْحَمْدُ، حَمْدَ الشَّاكِرِيْنَ لَكَ عَلَى مُصَابِهِمْ، اَلْحَمْدُ لِلهِ عَلَى عَظِيْمِ رَزِيَّتِيْ، اَللّٰهُمَّ ارْزُقْنِيْ شَفَاعَةَ الْحُسَيْنِ عَلَيْهِ السَّلَامُ يَوْمَ الْوُرُوْدِ، وَثَبِّتْ لِيْ قَدَمَ صِدْقٍ عِنْدَكَ مَعَ الْحُسَيْنِ وَأَصْحَابِ الْحُسَيْنِ، الَّذِيْنَ بَذَلُوْا مُهَجَهُمْ دُوْنَ الْحُسَيْنِ عَلَيْهِ السَّلَامُ.</p>
+    <p class="tl">Allâhumma lakal hamd, hamdasy-syâkirîna laka 'alâ mushôbihim, al-hamdu lillâhi 'alâ 'azhîmi roziyyatî, allâhumma rzuqnî syafâ'atal husayni 'alayhis-salâmu yawmal wurûd, wa tsabbit lî qodama shidqin 'indaka ma'al husayni wa ash-hâbil husayn, alladzîna badzalû muhajahum dûnal husayni 'alayhis-salâm.</p>
+    <p class="id"><span class="drop">Y</span>a Allah, bagi-Mu segala puji — pujian orang-orang yang bersyukur kepada-Mu atas musibah mereka. Segala puji bagi Allah atas agungnya musibahku. Ya Allah, anugerahkanlah kepadaku syafaat al-Husain a.s. di hari kedatangan (di hadapan-Mu), dan kokohkanlah bagiku kedudukan yang benar di sisi-Mu bersama al-Husain dan para sahabatnya — mereka yang mengorbankan jiwa mereka demi al-Husain a.s.</p>
+  </section>
+
+  <footer>
+    <span class="amin">آمِيْن يَا رَبَّ الْعَالَمِيْن</span>
+    Semoga Allah menerima ziarah ini, menganugerahkan syafaat al-Husain a.s., dan mengumpulkan kita bersama beliau dan para sahabatnya yang setia.
+    <div class="src">Sumber: Ziarah Asyura · diajarkan Imam Muhammad al-Baqir a.s. kepada Alqamah bin Muhammad al-Hadhrami (Mafâtîh al-Jinân; Misbâh al-Mutahajjid; Bihar al-Anwar)</div>
+  </footer>
+
+</div>
+</body>
+</html>
